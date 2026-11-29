@@ -5,14 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>United Stars FC</title>
 <style>
+*{box-sizing:border-box}
 body{margin:0;font-family:Arial;background:#eef2f3;color:#111}
 header{background:#064d27;color:white;text-align:center;padding:18px}
 nav{display:flex;flex-wrap:wrap;background:#111}
-nav button{flex:1;padding:12px;color:white;background:#111;border:0}
+nav button{flex:1;padding:12px 7px;color:white;background:#111;border:0}
 section{display:none;padding:12px}
 section.active{display:block}
 .card{background:white;padding:15px;margin:10px 0;border-radius:10px}
-input,select,textarea{width:100%;padding:12px;margin:8px 0;box-sizing:border-box}
+input,select,textarea{width:100%;padding:12px;margin:8px 0}
 .action{background:#087b36;color:white;border:0;padding:12px;border-radius:6px}
 .player{display:flex;align-items:center;gap:10px;background:white;padding:10px;margin:8px 0;border-radius:10px}
 .player img{width:65px;height:65px;object-fit:cover;border-radius:50%;background:#ddd}
@@ -22,7 +23,8 @@ input,select,textarea{width:100%;padding:12px;margin:8px 0;box-sizing:border-box
 .pitch:before{content:"";position:absolute;left:0;right:0;top:50%;border-top:2px solid white}
 .circle{position:absolute;left:50%;top:50%;width:110px;height:110px;border:2px solid white;border-radius:50%;transform:translate(-50%,-50%)}
 .boxline{position:absolute;width:65%;height:85px;border:2px solid white;left:17.5%}
-.boxline.top{top:0}.boxline.bottom{bottom:0}
+.boxline.top{top:0}
+.boxline.bottom{bottom:0}
 .spot{position:absolute;transform:translate(-50%,-50%);text-align:center;width:70px}
 .spot img{width:43px;height:43px;border-radius:50%;object-fit:cover;border:2px solid white;background:#ddd}
 .spot span{display:block;background:#111;color:white;font-size:11px;padding:3px;border-radius:4px}
@@ -37,24 +39,48 @@ input,select,textarea{width:100%;padding:12px;margin:8px 0;box-sizing:border-box
 
 <nav>
 <button onclick="show('home')">HOME</button>
+<button onclick="show('live')">LIVE</button>
 <button onclick="show('lineup')">LINEUP</button>
 <button onclick="show('players')">PLAYERS</button>
 <button onclick="show('fixtures')">FIXTURES</button>
 <button onclick="show('news')">NEWS</button>
 <button onclick="show('fans')">FANS</button>
 <button onclick="show('funding')">FUNDING</button>
-<button onclick="show('live')">LIVE</button>
 </nav>
 
 <section id="home" class="active">
 <div class="card">
 <h2>Welcome to United Stars FC</h2>
-<p>Welcome to the official online home of United Stars FC, Basanicha.</p>
-<h3>Upcoming Matches</h3>
-<div id="homefixtures"></div>
-<h3>Latest News</h3>
-<div id="homenews"></div>
+<p>Basanicha</p>
+<p>Welcome to the official online home of United Stars FC.</p>
 </div>
+<h2>Upcoming Matches</h2>
+<div id="homefixtures"></div>
+<h2>Latest News</h2>
+<div id="homenews"></div>
+</section>
+
+<section id="live">
+<h2>UNITED STARS FC LIVE</h2>
+<div class="card">
+<h3>Watch the match live</h3>
+<div style="position:relative;width:100%;padding-top:56.25%">
+<iframe src="https://vdo.ninja/?view=UXSNJyj"
+style="position:absolute;top:0;left:0;width:100%;height:100%;border:0"
+allow="autoplay;camera;microphone"
+allowfullscreen></iframe>
+</div>
+</div>
+<div class="card">
+<h3>Live Score</h3>
+<p>United Stars FC</p>
+<input id="score1" type="number" min="0" value="0">
+<p>Opponent</p>
+<input id="score2" type="number" min="0" value="0">
+<p>Scores shown here are entered manually.</p>
+</div>
+<h3>Squad</h3>
+<div id="liveplayers"></div>
 </section>
 
 <section id="lineup">
@@ -71,26 +97,27 @@ input,select,textarea{width:100%;padding:12px;margin:8px 0;box-sizing:border-box
 <h2>Players & Squad</h2>
 <div class="card">
 <form id="playerForm">
-<input id="name" placeholder="Player name" required>
-<input id="number" type="number" placeholder="Shirt number" required>
-<select id="position" required>
+<input id="pname" placeholder="Player name" required>
+<input id="pnumber" type="number" placeholder="Shirt number" required>
+<select id="pposition" required>
 <option value="">Position</option>
 <option>Goalkeeper</option>
 <option>Defender</option>
 <option>Midfielder</option>
 <option>Forward</option>
 </select>
-<select id="role">
+<select id="prole">
 <option>Starter</option>
 <option>Substitute</option>
 </select>
 <label>Player photo</label>
-<input id="photo" type="file" accept="image/*" required>
+<input id="pphoto" type="file" accept="image/*" required>
 <button class="action">Add Player</button>
 </form>
 </div>
-<div id="list"></div>
-<h2>Substitutes</h2>
+<h3>All Players</h3>
+<div id="playerlist"></div>
+<h3>Substitutes</h3>
 <div id="sublist"></div>
 </section>
 
@@ -101,7 +128,10 @@ input,select,textarea{width:100%;padding:12px;margin:8px 0;box-sizing:border-box
 <input id="opponent" placeholder="Opponent" required>
 <input id="matchdate" type="date" required>
 <input id="venue" placeholder="Venue">
-<select id="status"><option>Upcoming</option><option>Finished</option></select>
+<select id="matchstatus">
+<option>Upcoming</option>
+<option>Finished</option>
+</select>
 <input id="result" placeholder="Score e.g. 2 - 1">
 <button class="action">Add Match</button>
 </form>
@@ -115,7 +145,7 @@ input,select,textarea{width:100%;padding:12px;margin:8px 0;box-sizing:border-box
 <form id="newsForm">
 <input id="headline" placeholder="News headline" required>
 <textarea id="story" placeholder="Write club news..." required></textarea>
-<button class="action">Publish</button>
+<button class="action">Publish News</button>
 </form>
 </div>
 <div id="newslist"></div>
@@ -124,10 +154,10 @@ input,select,textarea{width:100%;padding:12px;margin:8px 0;box-sizing:border-box
 <section id="fans">
 <h2>Fans Corner</h2>
 <div class="card">
-<p>Send a message to United Stars FC!</p>
+<p>Send a message to United Stars FC.</p>
 <form id="fanForm">
 <input id="fanname" placeholder="Your name" required>
-<textarea id="fanmsg" placeholder="Your message to the team" required></textarea>
+<textarea id="fanmsg" placeholder="Your message" required></textarea>
 <button class="action">Send Message</button>
 </form>
 </div>
@@ -138,33 +168,20 @@ input,select,textarea{width:100%;padding:12px;margin:8px 0;box-sizing:border-box
 <h2>Support United Stars FC</h2>
 <div class="card">
 <h3>Help our team grow</h3>
-<p>Your contribution helps United Stars FC with football equipment, transport, training and match expenses.</p>
-<h3>M-Pesa Contribution</h3>
-<p>Send your contribution using M-Pesa to the club payment details below.</p>
-<p><b>Club Till Number:</b> NOT YET ADDED</p>
-<p><b>Paybill:</b> NOT YET ADDED</p>
-<p>Contact the club for payment details before sending money.</p>
+<p>Your support helps our team with training, football equipment, transport and match expenses.</p>
+<h3>M-Pesa</h3>
+<p><b>Till Number:</b> To be added</p>
+<p><b>Paybill:</b> To be added</p>
+<p>Contact the club before sending your contribution.</p>
 <p>Thank you for supporting United Stars FC!</p>
 </div>
-</section>
-
-<section id="live">
-<h2>Live Match</h2>
-<div class="card">
-<h3>United Stars FC</h3>
-<input id="score1" type="number" min="0" value="0">
-<h3>Opponent</h3>
-<input id="score2" type="number" min="0" value="0">
-<p>Scoreboard (scores entered on this device)</p>
-</div>
-<h3>Players</h3>
-<div id="liveplayers"></div>
 </section>
 
 <script>
 function show(id){
 document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
 document.getElementById(id).classList.add('active');
+window.scrollTo(0,0);
 }
 
 let squad=JSON.parse(localStorage.getItem('usfc_squad')||'[]');
@@ -180,18 +197,29 @@ localStorage.setItem('usfc_fans',JSON.stringify(fans));
 }
 
 function render(){
-list.innerHTML='';
+const playerlist=document.getElementById('playerlist');
+const sublist=document.getElementById('sublist');
+const spots=document.getElementById('spots');
+const liveplayers=document.getElementById('liveplayers');
+
+playerlist.innerHTML='';
 sublist.innerHTML='';
 spots.innerHTML='';
 liveplayers.innerHTML='';
 
 squad.forEach((p,i)=>{
-let html=`<div class="player"><img src="${p.photo}">
-<div class="info"><b>${p.name}</b><br>#${p.number}<br>${p.position}<br>${p.role}</div>
+let html=`<div class="player">
+<img src="${p.photo}">
+<div class="info"><b>${escapeHTML(p.name)}</b><br>#${escapeHTML(p.number)}<br>${escapeHTML(p.position)}<br>${escapeHTML(p.role)}</div>
 <button class="remove" onclick="delPlayer(${i})">Delete</button></div>`;
-list.innerHTML+=html;
+
+playerlist.innerHTML+=html;
+
 if(p.role==='Substitute')sublist.innerHTML+=html;
-liveplayers.innerHTML+=`<div class="player"><img src="${p.photo}"><div class="info"><b>${p.name}</b><br>#${p.number} ${p.position}</div></div>`;
+
+liveplayers.innerHTML+=`
+<div class="player"><img src="${p.photo}">
+<div class="info"><b>${escapeHTML(p.name)}</b><br>#${escapeHTML(p.number)} ${escapeHTML(p.position)}</div></div>`;
 });
 
 let starters=squad.filter(p=>p.role==='Starter');
@@ -206,60 +234,121 @@ groups.forEach(g=>{
 starters.filter(p=>p.position===g.pos).forEach((p,i)=>{
 if(i>=g.xy.length)return;
 let x=g.xy[i][0],y=g.xy[i][1];
-spots.innerHTML+=`<div class="spot" style="left:${x}%;top:${y}%"><img src="${p.photo}"><span>#${p.number} ${p.name}</span></div>`;
+spots.innerHTML+=`
+<div class="spot" style="left:${x}%;top:${y}%">
+<img src="${p.photo}">
+<span>#${escapeHTML(p.number)} ${escapeHTML(p.name)}</span>
+</div>`;
 });
 });
 
+renderNews();
+renderFixtures();
+renderFans();
+}
+
+function escapeHTML(s){
+return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function renderNews(){
+const newslist=document.getElementById('newslist');
+const homenews=document.getElementById('homenews');
 newslist.innerHTML='';
 homenews.innerHTML='';
 news.forEach((n,i)=>{
-let h=`<div class="card"><h3>${n.headline}</h3><p>${n.story}</p><button class="remove" onclick="delNews(${i})">Delete</button></div>`;
-newslist.innerHTML+=h;
-if(i<2)homenews.innerHTML+=`<div class="card"><b>${n.headline}</b><p>${n.story}</p></div>`;
-});
-
-fixturelist.innerHTML='';
-homefixtures.innerHTML='';
-fixtures.forEach((f,i)=>{
-let h=`<div class="card"><h3>United Stars FC vs ${f.opponent}</h3><p>${f.date}</p><p>${f.venue}</p><b>${f.status} ${f.result||''}</b><br><br><button class="remove" onclick="delFixture(${i})">Delete</button></div>`;
-fixturelist.innerHTML+=h;
-if(i<2)homefixtures.innerHTML+=`<div class="card"><b>United Stars FC vs ${f.opponent}</b><p>${f.date} | ${f.venue}</p><p>${f.status} ${f.result||''}</p></div>`;
-});
-
-fanlist.innerHTML='';
-fans.forEach((f,i)=>{
-fanlist.innerHTML+=`<div class="card"><b>${f.name}</b><p>${f.message}</p><button class="remove" onclick="delFan(${i})">Delete</button></div>`;
+newslist.innerHTML+=`
+<div class="card"><h3>${escapeHTML(n.headline)}</h3>
+<p>${escapeHTML(n.story)}</p>
+<button class="remove" onclick="delNews(${i})">Delete</button></div>`;
+if(i<2){
+homenews.innerHTML+=`
+<div class="card"><b>${escapeHTML(n.headline)}</b><p>${escapeHTML(n.story)}</p></div>`;
+}
 });
 }
 
-playerForm.onsubmit=function(e){
+function renderFixtures(){
+const fixturelist=document.getElementById('fixturelist');
+const homefixtures=document.getElementById('homefixtures');
+fixturelist.innerHTML='';
+homefixtures.innerHTML='';
+fixtures.forEach((f,i)=>{
+fixturelist.innerHTML+=`
+<div class="card"><h3>United Stars FC vs ${escapeHTML(f.opponent)}</h3>
+<p>${escapeHTML(f.date)}</p><p>${escapeHTML(f.venue)}</p>
+<b>${escapeHTML(f.status)} ${escapeHTML(f.result||'')}</b><br><br>
+<button class="remove" onclick="delFixture(${i})">Delete</button></div>`;
+if(i<3){
+homefixtures.innerHTML+=`
+<div class="card"><b>United Stars FC vs ${escapeHTML(f.opponent)}</b>
+<p>${escapeHTML(f.date)} | ${escapeHTML(f.venue)}</p>
+<p>${escapeHTML(f.status)} ${escapeHTML(f.result||'')}</p></div>`;
+}
+});
+}
+
+function renderFans(){
+const fanlist=document.getElementById('fanlist');
+fanlist.innerHTML='';
+fans.forEach((f,i)=>{
+fanlist.innerHTML+=`
+<div class="card"><b>${escapeHTML(f.name)}</b>
+<p>${escapeHTML(f.message)}</p>
+<button class="remove" onclick="delFan(${i})">Delete</button></div>`;
+});
+}
+
+document.getElementById('playerForm').onsubmit=function(e){
 e.preventDefault();
-let file=photo.files[0];
+const file=document.getElementById('pphoto').files[0];
 if(!file)return;
-let reader=new FileReader();
+if(file.size>1500000){
+alert('Choose a photo smaller than 1.5 MB to help prevent storage problems.');
+return;
+}
+const reader=new FileReader();
 reader.onload=function(){
-squad.push({name:name.value,number:number.value,position:position.value,role:role.value,photo:reader.result});
-save();render();playerForm.reset();
+squad.push({
+name:document.getElementById('pname').value,
+number:document.getElementById('pnumber').value,
+position:document.getElementById('pposition').value,
+role:document.getElementById('prole').value,
+photo:reader.result
+});
+save();render();e.target.reset();
 };
 reader.readAsDataURL(file);
 };
 
-newsForm.onsubmit=function(e){
+document.getElementById('newsForm').onsubmit=function(e){
 e.preventDefault();
-news.unshift({headline:headline.value,story:story.value});
-save();render();newsForm.reset();
+news.unshift({
+headline:document.getElementById('headline').value,
+story:document.getElementById('story').value
+});
+save();render();e.target.reset();
 };
 
-fixtureForm.onsubmit=function(e){
+document.getElementById('fixtureForm').onsubmit=function(e){
 e.preventDefault();
-fixtures.unshift({opponent:opponent.value,date:matchdate.value,venue:venue.value,status:status.value,result:result.value});
-save();render();fixtureForm.reset();
+fixtures.unshift({
+opponent:document.getElementById('opponent').value,
+date:document.getElementById('matchdate').value,
+venue:document.getElementById('venue').value,
+status:document.getElementById('matchstatus').value,
+result:document.getElementById('result').value
+});
+save();render();e.target.reset();
 };
 
-fanForm.onsubmit=function(e){
+document.getElementById('fanForm').onsubmit=function(e){
 e.preventDefault();
-fans.unshift({name:fanname.value,message:fanmsg.value});
-save();render();fanForm.reset();
+fans.unshift({
+name:document.getElementById('fanname').value,
+message:document.getElementById('fanmsg').value
+});
+save();render();e.target.reset();
 };
 
 function delPlayer(i){if(confirm('Delete player?')){squad.splice(i,1);save();render();}}
