@@ -3,38 +3,172 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>United Stars FC</title>
 <style>
-body{margin:0;background:#071b12;color:white;font-family:Arial;text-align:center}
-header{background:#123d27;padding:30px}
-h1{color:#55e38a}
-.menu{padding:20px}
-a{display:block;background:#22c55e;color:#071b12;padding:18px;margin:15px;border-radius:12px;text-decoration:none;font-size:20px;font-weight:bold}
-.card{background:#102c20;margin:15px;padding:20px;border-radius:15px}
+*{box-sizing:border-box}
+body{margin:0;background:#081710;color:white;font-family:Arial,sans-serif}
+header{background:#12462c;padding:25px 15px;text-align:center}
+header h1{color:#65ef98;margin:0}
+nav{display:flex;overflow-x:auto;background:#0e291c;position:sticky;top:0;z-index:5}
+nav button{flex:1;min-width:85px;background:none;color:white;border:0;padding:15px 8px;font-weight:bold}
+nav button:hover{background:#1c5135}
+section{display:none;padding:15px}
+section.active{display:block}
+.card{background:#143524;padding:18px;border-radius:15px;margin:12px 0}
+.hero{background:linear-gradient(135deg,#17653b,#081710);padding:35px 15px;text-align:center;border-radius:15px}
+button.action{background:#35d477;color:#062012;padding:12px;border:0;border-radius:9px;font-weight:bold}
+ul{padding-left:20px}
+.player{display:flex;align-items:center;gap:12px;background:#20452f;padding:12px;border-radius:10px;margin:8px 0}
+.number{background:#36d878;color:#052012;border-radius:50%;width:40px;height:40px;display:flex;align-items:center;justify-content:center;font-weight:bold}
+input,textarea{width:100%;padding:12px;border-radius:8px;margin:6px 0}
+iframe{width:100%;height:300px;border:0;border-radius:12px;background:black}
+.small{color:#b8d8c4;font-size:13px}
 </style>
 </head>
 <body>
+
 <header>
 <h1>UNITED STARS FC</h1>
-<p>BASANICHA | FOOTBALL CLUB</p>
-<p>Welcome to our official team app</p>
+<p>BASANICHA | OFFICIAL TEAM APP</p>
 </header>
 
-<div class="card">
-<h2>Our Team</h2>
-<p>Welcome to United Stars FC online.</p>
-<p>Watch our matches, follow our players and see our results.</p>
-</div>
+<nav>
+<button onclick="show('home')">HOME</button>
+<button onclick="show('news')">NEWS</button>
+<button onclick="show('fixtures')">FIXTURES</button>
+<button onclick="show('lineup')">LINEUP</button>
+<button onclick="show('fans')">FANS</button>
+<button onclick="show('live')">LIVE</button>
+</nav>
 
-<div class="menu">
-<a href="live.html">🔴 LIVE MATCH & SCORE</a>
-<a href="live.html">⚽ LIVE MATCH CENTER</a>
-</div>
-
-<div class="card">
-<h3>UNITED STARS FC</h3>
+<section id="home" class="active">
+<div class="hero">
+<h2>WELCOME TO UNITED STARS FC</h2>
 <p>Football • Unity • Victory</p>
+<p>Follow your team wherever you are.</p>
 </div>
+<div class="card">
+<h2>Our Club</h2>
+<p>Welcome to the official online home of United Stars FC.</p>
+<p>Follow news, fixtures, players and live matches.</p>
+</div>
+</section>
+
+<section id="news">
+<h2>TEAM NEWS</h2>
+<div id="newslist"></div>
+</section>
+
+<section id="fixtures">
+<h2>FIXTURES & RESULTS</h2>
+<div id="fixturelist"></div>
+</section>
+
+<section id="lineup">
+<h2>UNITED STARS PLAYERS</h2>
+<p>Our squad</p>
+<div id="playerlist"></div>
+</section>
+
+<section id="fans">
+<h2>UNITED STARS FANS</h2>
+<div class="card">
+<h3>Welcome, supporters!</h3>
+<p>This is your home to follow United Stars FC.</p>
+<p>Support our team, share match updates and celebrate our victories.</p>
+</div>
+<div class="card">
+<h3>Fan Messages</h3>
+<p>Come on United Stars! ⚽</p>
+<p class="small">Fan messages and comments can be added in a future version.</p>
+</div>
+</section>
+
+<section id="live">
+<h2>🔴 LIVE CAMERA</h2>
+<div class="card">
+<p>Watch our match livestream here.</p>
+<iframe src="https://vdo.ninja/?view=UXSNJyj" allow="camera;autoplay;fullscreen" allowfullscreen></iframe>
+<p class="small">The camera stream must be running for the video to appear.</p>
+</div>
+<div class="card">
+<h2>LIVE SCORE</h2>
+<h1 id="score">0 - 0</h1>
+<p id="timer">00:00</p>
+<button class="action" onclick="startClock()">START CLOCK</button>
+<button class="action" onclick="stopClock()">PAUSE</button>
+<button class="action" onclick="homeGoal()">HOME +1</button>
+<button class="action" onclick="awayGoal()">AWAY +1</button>
+</div>
+<div class="card">
+<h2>LIVE LINEUP</h2>
+<p>Players on the field</p>
+<div id="liveplayers"></div>
+</div>
+</section>
+
+<script>
+function show(id){
+document.querySelectorAll("section").forEach(s=>s.classList.remove("active"));
+document.getElementById(id).classList.add("active");
+window.scrollTo(0,0);
+}
+
+const news=[
+"Welcome to the official United Stars FC app!",
+"More team news will be announced here."
+];
+
+const fixtures=[
+{date:"To be announced",match:"United Stars FC vs Opponent",result:"Upcoming"}
+];
+
+const players=[
+{n:1,name:"Goalkeeper",pos:"GK"},
+{n:2,name:"Player 2",pos:"RB"},
+{n:4,name:"Player 4",pos:"CB"},
+{n:5,name:"Player 5",pos:"CB"},
+{n:3,name:"Player 3",pos:"LB"},
+{n:6,name:"Player 6",pos:"CM"},
+{n:8,name:"Player 8",pos:"CM"},
+{n:10,name:"Player 10",pos:"CM"},
+{n:11,name:"Player 11",pos:"LW"},
+{n:9,name:"Player 9",pos:"ST"},
+{n:7,name:"Player 7",pos:"RW"}
+];
+
+document.getElementById("newslist").innerHTML=
+news.map(x=>`<div class="card">${x}</div>`).join("");
+
+document.getElementById("fixturelist").innerHTML=
+fixtures.map(x=>`<div class="card"><h3>${x.match}</h3><p>${x.date}</p><p>${x.result}</p></div>`).join("");
+
+document.getElementById("playerlist").innerHTML=
+players.map(x=>`<div class="player"><div class="number">${x.n}</div><div><b>${x.name}</b><br><span class="small">${x.pos}</span></div></div>`).join("");
+
+document.getElementById("liveplayers").innerHTML=
+players.map(x=>`<div class="player"><div class="number">${x.n}</div><div><b>${x.name}</b><br><span class="small">${x.pos}</span></div></div>`).join("");
+
+let home=0,away=0,sec=0,clock=null;
+
+function updateScore(){
+document.getElementById("score").textContent=home+" - "+away;
+}
+function homeGoal(){home++;updateScore();}
+function awayGoal(){away++;updateScore();}
+function startClock(){
+if(clock)return;
+clock=setInterval(()=>{
+sec++;
+document.getElementById("timer").textContent=
+Math.floor(sec/60)+":"+String(sec%60).padStart(2,"0");
+},1000);
+}
+function stopClock(){
+clearInterval(clock);
+clock=null;
+}
+</script>
 </body>
 </html>
