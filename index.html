@@ -1,32 +1,30 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>United Stars FC</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#081710;color:white;font-family:Arial}
-header{background:#12462c;padding:25px;text-align:center}
-header h1{color:#65ef98}
-nav{display:flex;overflow-x:auto;background:#0e291c;position:sticky;top:0}
-nav button{flex:1;min-width:80px;padding:14px 8px;background:none;color:white;border:0;font-weight:bold}
+body{margin:0;font-family:Arial;background:#eef2f3;color:#111}
+header{background:#064d27;color:white;text-align:center;padding:18px}
+nav{display:flex;flex-wrap:wrap;background:#111}
+nav button{flex:1;padding:14px;border:0;background:#111;color:white}
 section{display:none;padding:15px}
 section.active{display:block}
-.card{background:#143524;padding:18px;border-radius:15px;margin:12px 0}
-.player{display:flex;align-items:center;gap:12px;background:#20452f;padding:12px;border-radius:10px;margin:8px 0}
-.number{background:#36d878;color:#052012;border-radius:50%;width:40px;height:40px;display:flex;align-items:center;justify-content:center;font-weight:bold}
-input,select{width:100%;padding:12px;border-radius:8px;margin:6px 0}
-.action{background:#35d477;color:#062012;padding:12px;border:0;border-radius:9px;font-weight:bold}
-.delete{background:#ef4444;color:white;border:0;padding:8px;border-radius:8px}
+.card{background:white;padding:15px;margin:10px 0;border-radius:10px}
+input,select{width:100%;padding:12px;margin:8px 0;box-sizing:border-box}
+button.action{background:#087b36;color:white;padding:12px;border:0;border-radius:6px}
+.player{display:flex;align-items:center;gap:12px;background:white;padding:10px;margin:10px 0;border-radius:10px}
+.player img{width:75px;height:75px;border-radius:50%;object-fit:cover;background:#ddd}
+.playerinfo{flex:1}
+.remove{background:#c62828;color:white;border:0;padding:8px;border-radius:5px}
 </style>
 </head>
 <body>
 
 <header>
 <h1>UNITED STARS FC</h1>
-<p>BASANICHA | OFFICIAL TEAM APP</p>
+<p>Basanicha</p>
 </header>
 
 <nav>
@@ -40,104 +38,139 @@ input,select{width:100%;padding:12px;border-radius:8px;margin:6px 0}
 
 <section id="home" class="active">
 <div class="card">
-<h2>WELCOME TO UNITED STARS FC</h2>
-<p>Football • Unity • Victory</p>
-<p>Follow your team, players and matches.</p>
+<h2>Welcome to United Stars FC</h2>
+<p>Your club's official online page.</p>
 </div>
 </section>
 
 <section id="news">
-<h2>TEAM NEWS</h2>
-<div id="newslist" class="card">Welcome to United Stars FC!</div>
-</section>
-
-<section id="fixtures">
-<h2>FIXTURES & RESULTS</h2>
-<div id="fixturelist"></div>
-</section>
-
-<section id="lineup">
-<h2>OUR PLAYERS</h2>
-<div id="playerlist"></div>
-
 <div class="card">
-<h3>ADD PLAYER</h3>
-<input id="playerName" placeholder="Player name">
-<input id="playerNumber" type="number" placeholder="Shirt number">
-<input id="playerPosition" placeholder="Position (GK, CB, ST...)">
-<button class="action" onclick="addPlayer()">ADD PLAYER</button>
+<h2>Team News</h2>
+<p>Welcome to United Stars FC news.</p>
 </div>
 </section>
 
-<section id="fans">
-<h2>UNITED STARS FANS</h2>
+<section id="fixtures">
 <div class="card">
-<p>Welcome supporters! Support United Stars FC.</p>
+<h2>Fixtures & Results</h2>
+<p>Fixtures will be added here.</p>
+</div>
+</section>
+
+<section id="lineup">
+<div class="card">
+<h2>Add Player</h2>
+<form id="playerForm">
+<input id="pname" placeholder="Player name" required>
+<input id="pnumber" type="number" placeholder="Shirt number" required>
+<select id="pposition" required>
+<option value="">Choose position</option>
+<option>Goalkeeper</option>
+<option>Defender</option>
+<option>Midfielder</option>
+<option>Forward</option>
+</select>
+<label>Player photo</label>
+<input id="pphoto" type="file" accept="image/*" required>
+<button class="action" type="submit">Add Player</button>
+</form>
+</div>
+
+<h2>Team Players</h2>
+<div id="players"></div>
+</section>
+
+<section id="fans">
+<div class="card">
+<h2>Fans</h2>
+<p>Welcome United Stars supporters!</p>
 </div>
 </section>
 
 <section id="live">
-<h2>LIVE CAMERA</h2>
 <div class="card">
-<p>Camera stream</p>
-<iframe src="https://vdo.ninja/?view=UXSNJyj" allow="camera;autoplay;fullscreen" allowfullscreen style="width:100%;height:300px;border:0"></iframe>
+<h2>LIVE MATCH</h2>
+<p>United Stars FC</p>
+<input id="score1" type="number" value="0" min="0">
+<p>Opponent</p>
+<input id="score2" type="number" value="0" min="0">
 </div>
-<div class="card">
-<h2>LIVE SCORE</h2>
-<h1 id="score">0 - 0</h1>
-<button class="action" onclick="homeGoal()">HOME +1</button>
-<button class="action" onclick="awayGoal()">AWAY +1</button>
-</div>
-<h2>LIVE LINEUP</h2>
+<h2>Live Lineup</h2>
 <div id="liveplayers"></div>
 </section>
 
 <script>
 function show(id){
-document.querySelectorAll("section").forEach(s=>s.classList.remove("active"));
-document.getElementById(id).classList.add("active");
-window.scrollTo(0,0);
+document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
+document.getElementById(id).classList.add('active');
 }
 
-let players=[];
-let home=0,away=0;
+let players=JSON.parse(localStorage.getItem('usfcplayers')||'[]');
 
-function renderPlayers(){
-let html=players.map((p,i)=>`
+function save(){
+localStorage.setItem('usfcplayers',JSON.stringify(players));
+}
+
+function render(){
+document.getElementById('players').innerHTML='';
+document.getElementById('liveplayers').innerHTML='';
+
+players.forEach((p,i)=>{
+let html=`
 <div class="player">
-<div class="number">${p.number}</div>
-<div><b>${p.name}</b><br>${p.position}</div>
-<button class="delete" onclick="removePlayer(${i})">REMOVE</button>
-</div>`).join("");
+<img src="${p.photo}">
+<div class="playerinfo">
+<strong>${p.name}</strong><br>
+#${p.number} · ${p.position}
+</div>
+<button class="remove" onclick="removePlayer(${i})">Remove</button>
+</div>`;
 
-document.getElementById("playerlist").innerHTML=html||"No players added yet.";
-document.getElementById("liveplayers").innerHTML=html||"No players added yet.";
+document.getElementById('players').innerHTML+=html;
+
+document.getElementById('liveplayers').innerHTML+=`
+<div class="player">
+<img src="${p.photo}">
+<div class="playerinfo">
+<strong>${p.name}</strong><br>
+#${p.number} · ${p.position}
+</div>
+</div>`;
+});
 }
 
-function addPlayer(){
-let name=document.getElementById("playerName").value.trim();
-let number=document.getElementById("playerNumber").value;
-let position=document.getElementById("playerPosition").value.trim();
+document.getElementById('playerForm').addEventListener('submit',function(e){
+e.preventDefault();
 
-if(!name||number===""||!position){
-alert("Enter player name, number and position.");
-return;
-}
-players.push({name:name,number:number,position:position});
-renderPlayers();
-document.getElementById("playerName").value="";
-document.getElementById("playerNumber").value="";
-document.getElementById("playerPosition").value="";
-}
+let file=document.getElementById('pphoto').files[0];
+if(!file)return;
+
+let reader=new FileReader();
+reader.onload=function(){
+players.push({
+name:document.getElementById('pname').value,
+number:document.getElementById('pnumber').value,
+position:document.getElementById('pposition').value,
+photo:reader.result
+});
+
+save();
+render();
+document.getElementById('playerForm').reset();
+alert('Player added!');
+};
+reader.readAsDataURL(file);
+});
+
 function removePlayer(i){
+if(confirm('Remove this player?')){
 players.splice(i,1);
-renderPlayers();
+save();
+render();
 }
-function homeGoal(){home++;updateScore();}
-function awayGoal(){away++;updateScore();}
-function updateScore(){document.getElementById("score").textContent=home+" - "+away;}
+}
 
-renderPlayers();
+render();
 </script>
 </body>
 </html>
