@@ -1,0 +1,89 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>United Stars FC Live</title>
+<style>
+body{margin:0;background:#071b12;color:white;font-family:Arial,sans-serif;text-align:center}
+header{padding:20px;background:#123d27}
+h1{margin:5px;color:#55e38a}
+.card{background:#102c20;margin:15px;padding:20px;border-radius:16px}
+.score{font-size:55px;font-weight:bold;margin:20px}
+button{padding:14px;margin:6px;border:0;border-radius:10px;font-weight:bold;font-size:16px}
+.green{background:#22c55e;color:#06170d}
+.red{background:#ef4444;color:white}
+.white{background:white;color:black}
+#clock{font-size:32px}
+#events{padding:10px}
+</style>
+</head>
+<body>
+<header>
+<h1>UNITED STARS FC</h1>
+<p>LIVE MATCH CENTER</p>
+</header>
+
+<div class="card">
+<h2 id="status">MATCH NOT STARTED</h2>
+<div id="clock">00:00</div>
+<div class="score">
+<span id="home">0</span> - <span id="away">0</span>
+</div>
+<h3>UNITED STARS vs OPPONENT</h3>
+<button class="green" onclick="goalHome()">UNITED STARS +1</button>
+<button class="red" onclick="goalAway()">OPPONENT +1</button>
+<br>
+<button class="green" onclick="start()">START</button>
+<button class="white" onclick="pause()">PAUSE</button>
+<button class="red" onclick="reset()">RESET</button>
+</div>
+
+<div class="card">
+<h2>Match Events</h2>
+<div id="events">No events yet</div>
+</div>
+
+<script>
+let h=0,a=0,seconds=0,timer=null;
+function display(){
+document.getElementById("home").textContent=h;
+document.getElementById("away").textContent=a;
+}
+function eventText(t){
+let e=document.getElementById("events");
+if(e.textContent==="No events yet")e.textContent="";
+e.innerHTML=t+"<br>"+e.innerHTML;
+}
+function goalHome(){
+h++;display();eventText("⚽ United Stars FC goal ("+clockText()+")");
+}
+function goalAway(){
+a++;display();eventText("⚽ Opponent goal ("+clockText()+")");
+}
+function clockText(){
+return Math.floor(seconds/60)+":"+String(seconds%60).padStart(2,"0");
+}
+function start(){
+if(timer)return;
+document.getElementById("status").textContent="LIVE";
+timer=setInterval(()=>{
+seconds++;
+document.getElementById("clock").textContent=clockText();
+},1000);
+}
+function pause(){
+clearInterval(timer);timer=null;
+document.getElementById("status").textContent="PAUSED";
+}
+function reset(){
+pause();h=0;a=0;seconds=0;
+document.getElementById("clock").textContent="00:00";
+document.getElementById("status").textContent="MATCH NOT STARTED";
+document.getElementById("events").textContent="No events yet";
+display();
+}
+</script>
+</body>
+</html>
