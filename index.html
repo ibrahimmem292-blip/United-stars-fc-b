@@ -1,3 +1,39 @@
+headline:document.getElementById('headline').value,
+story:document.getElementById('story').value
+});
+save();render();e.target.reset();
+};
+
+document.getElementById('fixtureForm').onsubmit=function(e){
+e.preventDefault();
+fixtures.unshift({
+opponent:document.getElementById('opponent').value,
+date:document.getElementById('matchdate').value,
+venue:document.getElementById('venue').value,
+status:document.getElementById('matchstatus').value,
+result:document.getElementById('result').value
+});
+save();render();e.target.reset();
+};
+
+document.getElementById('fanForm').onsubmit=function(e){
+e.preventDefault();
+fans.unshift({
+name:document.getElementById('fanname').value,
+message:document.getElementById('fanmsg').value
+});
+save();render();e.target.reset();
+};
+
+function delPlayer(i){if(confirm('Delete player?')){squad.splice(i,1);save();render();}}
+function delNews(i){if(confirm('Delete news?')){news.splice(i,1);save();render();}}
+function delFixture(i){if(confirm('Delete match?')){fixtures.splice(i,1);save();render();}}
+function delFan(i){if(confirm('Delete message?')){fans.splice(i,1);save();render();}}
+
+render();
+</script>
+</body>
+</html>
 
 <section id="live">
   <h2>🔴 United Stars FC LIVE</h2>
