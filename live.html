@@ -32,7 +32,11 @@ button{padding:12px;margin:5px;border:0;border-radius:8px;font-weight:bold}
 <h1>UNITED STARS FC</h1>
 <p>LIVE MATCH CENTER</p>
 </header>
-
+<p>GK • DEFENDERS • MIDFIELDERS • FORWARDS</p><div class="card">
+<h2>EDIT PLAYERS</h2>
+<div id="editPlayers"></div>
+<button class="green" onclick="saveNames()">SAVE PLAYER NAMES</button>
+</div>
 <div class="card">
 <h2 id="status">MATCH NOT STARTED</h2>
 <div id="clock">00:00</div>
@@ -129,7 +133,30 @@ document.getElementById("clock").textContent="00:00";
 document.getElementById("status").textContent="MATCH NOT STARTED";
 document.getElementById("events").textContent="No events yet";
 display();
+}const positions=["GK","RB","CB","CB","LB","CM","CM","CM","LW","ST","RW"];
+
+function setupNames(){
+let box=document.getElementById("editPlayers");
+box.innerHTML="";
+positions.forEach((p,i)=>{
+box.innerHTML+=`
+<p>Player ${i+1} (${p})
+<input id="name${i}" placeholder="Enter player name"
+style="padding:10px;width:90%;margin:5px">
+</p>`;
+});
 }
+
+function saveNames(){
+positions.forEach((p,i)=>{
+let input=document.getElementById("name"+i);
+let player=document.querySelectorAll(".player")[i];
+player.querySelector(".name").textContent=input.value||p;
+});
+alert("Player names updated!");
+}
+
+setupNames();
 </script>
 </body>
 </html>
