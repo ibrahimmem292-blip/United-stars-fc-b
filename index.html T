@@ -1,0 +1,40 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>United Stars FC</title>
+<style>
+body{margin:0;background:#071b12;color:white;font-family:Arial;text-align:center}
+header{background:#123d27;padding:30px}
+h1{color:#55e38a}
+.menu{padding:20px}
+a{display:block;background:#22c55e;color:#071b12;padding:18px;margin:15px;border-radius:12px;text-decoration:none;font-size:20px;font-weight:bold}
+.card{background:#102c20;margin:15px;padding:20px;border-radius:15px}
+</style>
+</head>
+<body>
+<header>
+<h1>UNITED STARS FC</h1>
+<p>BASANICHA | FOOTBALL CLUB</p>
+<p>Welcome to our official team app</p>
+</header>
+
+<div class="card">
+<h2>Our Team</h2>
+<p>Welcome to United Stars FC online.</p>
+<p>Watch our matches, follow our players and see our results.</p>
+</div>
+
+<div class="menu">
+<a href="live.html">🔴 LIVE MATCH & SCORE</a>
+<a href="live.html">⚽ LIVE MATCH CENTER</a>
+</div>
+
+<div class="card">
+<h3>UNITED STARS FC</h3>
+<p>Football • Unity • Victory</p>
+</div>
+</body>
+</html>
